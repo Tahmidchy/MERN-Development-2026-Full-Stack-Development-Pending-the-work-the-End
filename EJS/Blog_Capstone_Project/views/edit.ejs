@@ -1,0 +1,16 @@
+<%- include("partials/header.ejs") %>
+
+<section class="create-box">
+  <h2>Edit Article</h2>
+  <form action="/edit/<%= post.id %>" method="POST">
+    <input type="text" name="title" value="<%= post.title %>" required>
+    <textarea name="content" rows="8" required><%= post.content %></textarea>
+    
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <button type="submit" class="btn-primary">Update Post</button>
+      <a href="/post/<%= post.id %>" style="color: var(--text-secondary); text-decoration: none;">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer.ejs") %>

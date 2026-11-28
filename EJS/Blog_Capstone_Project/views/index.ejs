@@ -1,0 +1,42 @@
+<%- include("partials/header.ejs") %>
+
+<!-- New Blog Writing Section -->
+
+<!-- নতুন ব্লগ লেখার সেকশন -->
+<section id="create-section" class="create-box">
+  <h2>Write a New Article</h2>
+  <form action="/create" method="POST">
+    <input type="text" name="title" placeholder="Article Title..." required>
+    <textarea name="content" rows="5" placeholder="Write your thoughts here..." required></textarea>
+    <button type="submit" class="btn-primary">Publish Post</button>
+  </form>
+</section>
+
+<hr class="divider">
+
+<!-- সব ব্লগ পোস্টের লিস্ট (Paul Graham-এর আর্টিকেল লিস্ট স্টাইলে) -->
+<section class="posts-list">
+  <h2>Published Articles (<%= posts.length %>)</h2>
+
+  <% if (posts.length > 0) { %>
+    <ul>
+      <% posts.forEach(post => { %>
+        <li class="post-item">
+          <div class="post-info">
+            <a href="/post/<%= post.id %>" class="post-title"><%= post.title %></a>
+            <span class="post-date"><%= post.date %></span>
+          </div>
+          <p class="post-preview">
+            <%= post.content.length > 120 ? post.content.substring(0, 120) + "..." : post.content %>
+          </p>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="empty-msg">No articles published yet. Write your first one above!</p>
+  <% } %>
+</section>
+
+<%- include("partials/footer.ejs") %>
+
+

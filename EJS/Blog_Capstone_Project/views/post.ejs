@@ -1,0 +1,23 @@
+<%- include("partials/header.ejs") %>
+
+<article class="single-post">
+  <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">&larr; Back to all articles</a>
+  
+  <h1 style="margin-top: 15px;"><%= post.title %></h1>
+  <span class="post-date">Published on <%= post.date %></span>
+
+  <div class="post-body">
+    <%= post.content %>
+  </div>
+
+  <!-- Edit ও Delete বাটন -->
+  <div class="action-buttons">
+    <a href="/edit/<%= post.id %>" class="btn-primary">Edit Post</a>
+
+    <form action="/delete/<%= post.id %>" method="POST" onsubmit="return confirm('আপনি কি নিশ্চিতভাবে এই পোস্টটি ডিলিট করতে চান?');">
+      <button type="submit" class="btn-danger">Delete Post</button>
+    </form>
+  </div>
+</article>
+
+<%- include("partials/footer.ejs") %>
