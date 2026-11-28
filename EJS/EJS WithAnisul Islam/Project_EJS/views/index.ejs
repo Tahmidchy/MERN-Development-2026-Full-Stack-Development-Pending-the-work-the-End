@@ -1,0 +1,19 @@
+
+    <%- include("layout/header") %>
+    <main>
+        <form action="/" method="post">
+            <input type="text" name="Computer_Language" placeholder="programming Language">
+            <button type="submit">Add</button>
+
+            <ul>
+                <% if(Pnames.length > 0) { %>
+                <% for(let i = 0; i < Pnames.length; i++) { %>
+                 <li><%= Pnames[i] %></li>
+                <%}%>
+                <%} else {%>
+                    <p> No Data Found</p>
+                <%} %>
+            </ul>
+        </form>
+    </main>
+   <%- include("layout/footer") %>
