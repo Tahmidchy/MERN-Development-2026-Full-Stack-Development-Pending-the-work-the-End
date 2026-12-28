@@ -1,0 +1,26 @@
+<%- include("partials/header.ejs") %>
+
+<section class="create-box">
+  <h2>Edit DevLog Note</h2>
+  <form action="/edit/<%= note.id %>" method="POST">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <input type="text" name="title" value="<%= note.title %>" style="flex: 2;" required>
+      <select name="category" style="flex: 1;">
+        <option value="JavaScript" <%= note.category === "JavaScript" ? "selected" : "" %>>JavaScript</option>
+        <option value="Backend & API" <%= note.category === "Backend & API" ? "selected" : "" %>>Backend & API</option>
+        <option value="System Design" <%= note.category === "System Design" ? "selected" : "" %>>System Design</option>
+        <option value="DSA" <%= note.category === "DSA" ? "selected" : "" %>>DSA</option>
+        <option value="General" <%= note.category === "General" ? "selected" : "" %>>General</option>
+      </select>
+    </div>
+
+    <textarea name="content" rows="8" required><%= note.content %></textarea>
+
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <button type="submit" class="btn-primary">Update Note</button>
+      <a href="/note/<%= note.id %>" style="color: var(--text-secondary); text-decoration: none;">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer.ejs") %>
