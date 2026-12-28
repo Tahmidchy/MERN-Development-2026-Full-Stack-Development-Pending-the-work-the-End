@@ -1,0 +1,35 @@
+<%- include("partials/header.ejs") %>
+
+<section class="posts-list">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 style="margin-bottom: 0;">My Learning Logs (<%= notes.length %>)</h2>
+  </div>
+
+  <% if (notes.length > 0) { %>
+    <ul>
+      <% notes.forEach(note => { %>
+        <li class="post-item">
+          <div class="post-info">
+            <div>
+              <span style="background: #dbeafe; color: #1d4ed8; font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 4px; margin-right: 8px;">
+                <%= note.category %>
+              </span>
+              <a href="/note/<%= note.id %>" class="post-title"><%= note.title %></a>
+            </div>
+            <span class="post-date"><%= note.date %></span>
+          </div>
+          <p class="post-preview">
+            <%= note.content.length > 130 ? note.content.substring(0, 130) + "..." : note.content %>
+          </p>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <div class="create-box" style="text-align: center;">
+      <p class="empty-msg" style="margin-bottom: 15px;">No dev logs yet. Start documenting what you learned today!</p>
+      <a href="/new" class="btn-primary">+ Create Your First Log</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer.ejs") %>

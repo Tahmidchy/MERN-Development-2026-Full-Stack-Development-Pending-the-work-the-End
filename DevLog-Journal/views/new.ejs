@@ -1,0 +1,27 @@
+<%- include("partials/header.ejs") %>
+
+<section class="create-box">
+  <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">&larr; Back to all notes</a>
+  <h2 style="margin-top: 12px;">Log Today's Learning</h2>
+
+  <form action="/create" method="POST">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <input type="text" name="title" placeholder="Topic Title (e.g., Express Middleware)" style="flex: 2;" required>
+      <select name="category" style="flex: 1;">
+        <option value="JavaScript">JavaScript</option>
+        <option value="Backend & API">Backend & API</option>
+        <option value="System Design">System Design</option>
+        <option value="DSA">DSA</option>
+        <option value="General">General</option>
+      </select>
+    </div>
+    <textarea name="content" rows="7" placeholder="Write key takeaways, concepts, or notes..." required></textarea>
+    
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <button type="submit" class="btn-primary">Save DevLog</button>
+      <a href="/" style="color: var(--text-secondary); text-decoration: none;">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer.ejs") %>

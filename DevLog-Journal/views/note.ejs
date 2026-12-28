@@ -1,0 +1,28 @@
+<%- include("partials/header.ejs") %>
+
+<article class="single-post">
+  <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">&larr; Back to all notes</a>
+
+  <div style="margin-top: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <span style="background: #dbeafe; color: #1d4ed8; font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 4px;">
+      <%= note.category %>
+    </span>
+    <span class="post-date">Logged on <%= note.date %></span>
+  </div>
+
+  <h1 style="margin-top: 12px;"><%= note.title %></h1>
+
+  <div class="post-body">
+    <%= note.content %>
+  </div>
+
+  <div class="action-buttons">
+    <a href="/edit/<%= note.id %>" class="btn-primary">Edit Note</a>
+
+    <form action="/delete/<%= note.id %>" method="POST" onsubmit="return confirm('তুমি কি নিশ্চিতভাবে এই নোটটি ডিলিট করতে চাও?');">
+      <button type="submit" class="btn-danger">Delete Note</button>
+    </form>
+  </div>
+</article>
+
+<%- include("partials/footer.ejs") %>   
